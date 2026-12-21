@@ -31,6 +31,8 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
 .c5{grid-template-columns:repeat(5,1fr)}.c6{grid-template-columns:repeat(6,1fr)}.c7{grid-template-columns:repeat(7,1fr)}
 .b{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:46px;font-size:18px;font-weight:600;color:var(--ink);padding:4px;display:flex;align-items:center;justify-content:center}
+.b.suit{font-size:30px;min-height:54px;line-height:1}
+.b.big{font-size:24px;font-weight:800}
 .b.sm{min-height:40px;font-size:16px}
 .b.on{background:var(--sel);border-color:var(--sel);color:var(--selInk)}
 .b.on .r{color:#ffb4b4}
@@ -218,17 +220,17 @@ function vBoard(){
   h+=`<div class="card"><div class="lab"><span>Notre ligne</span><span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span></div>
    <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div></div>`;
   h+=`<div class="card"><div class="lab">Contrat</div>
-    <div class="row c1" style="margin-bottom:8px">${btn(b.pass,'pass',1,'Passe (personne n\'a enchéri)','sm')}</div>`;
+    <div class="row c1" style="margin-bottom:8px">${btn(b.pass,'pass',1,'Passe général','sm')}</div>`;
   if(!b.pass){
     h+=`<div class="row c7" style="margin-bottom:8px">${[1,2,3,4,5,6,7].map(l=>btn(b.level===l,'level',l,l)).join('')}</div>
-    <div class="row c5" style="margin-bottom:8px">${['C','D','H','S','N'].map(k=>btn(b.strain===k,'strain',k,suitHTML(k))).join('')}</div>
-    <div class="row c3">${btn((b.dbl||1)===1,'dbl',1,'—','sm')}${btn(b.dbl===2,'dbl',2,'Contré X','sm')}${btn(b.dbl===4,'dbl',4,'Surcontré XX','sm')}</div>`;
+    <div class="row c5" style="margin-bottom:8px">${['C','D','H','S','N'].map(k=>btn(b.strain===k,'strain',k,suitHTML(k),k==='N'?'':'suit')).join('')}</div>
+    <div class="row c3">${btn((b.dbl||1)===1,'dbl',1,'—','big')}${btn(b.dbl===2,'dbl',2,'X','big')}${btn(b.dbl===4,'dbl',4,'XX','big')}</div>`;
   }
   h+=`</div>`;
   if(!b.pass){
     h+=`<div class="card"><div class="lab">Déclarant</div><div class="row c4">${DIRS.map(d=>btn(b.decl===d,'decl',d,d)).join('')}</div></div>`;
     h+=`<div class="card"><div class="lab">Entame</div>
-      <div class="row c4" style="margin-bottom:8px">${LEAD_SUITS.map(k=>btn(b.leadSuit===k,'lsuit',k,suitHTML(k))).join('')}</div>
+      <div class="row c4" style="margin-bottom:8px">${LEAD_SUITS.map(k=>btn(b.leadSuit===k,'lsuit',k,suitHTML(k),'suit')).join('')}</div>
       <div class="row c7">${RANKS.map(r=>btn(b.leadRank===r,'lrank',r,r,'sm')).join('')}</div></div>`;
     h+=`<div class="card"><div class="lab">Résultat</div>`;
     if(b.level){
