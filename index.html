@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Marque">
+<meta name="theme-color" content="#14532d">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Feuille de marque</title>
+<meta name="claude:search" content="Feuille de marque de bridge en duplicate pour iPhone, utilisable hors ligne. On saisit au doigt le contrat, le déclarant, l'entame et le résultat de chaque donne ; le score est calculé selon la vulnérabilité. Une synthèse récapitule les donnes avec une colonne de comparaison et son total.">
+<style>
+:root{
+  --green:#14532d; --green2:#1f7a45; --bg:#f3f1ea; --card:#fff; --ink:#1c1c1c; --mute:#6b6b6b;
+  --line:#ddd8cc; --red:#c0262d; --sel:#14532d; --selInk:#fff; --soft:#e7f0ea;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:16px}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 16px);-webkit-user-select:none;user-select:none}
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1;line-height:1.2}
+header .sub{font-size:13px;opacity:.85;font-weight:400;display:block;margin-top:2px}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600}
+main{padding:14px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.row{display:grid;gap:6px}
+.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.c5{grid-template-columns:repeat(5,1fr)}.c6{grid-template-columns:repeat(6,1fr)}.c7{grid-template-columns:repeat(7,1fr)}
+.b{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:46px;font-size:18px;font-weight:600;color:var(--ink);padding:4px;display:flex;align-items:center;justify-content:center}
+.b.sm{min-height:40px;font-size:16px}
+.b.on{background:var(--sel);border-color:var(--sel);color:var(--selInk)}
+.b.on .r{color:#ffb4b4}
+.b:disabled{opacity:.35}
+.r{color:var(--red)}
+.primary{width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;min-height:52px;font-size:17px;font-weight:700}
+.ghost{width:100%;background:transparent;color:var(--red);border:1.5px solid var(--red);border-radius:12px;min-height:46px;font-size:15px;font-weight:600;margin-top:8px}
+.sec{width:100%;background:#fff;color:var(--green);border:1.5px solid var(--green);border-radius:12px;min-height:48px;font-size:16px;font-weight:700}
+.list .item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:14px;margin-top:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.item .t{font-weight:700}.item .s{color:var(--mute);font-size:13px;margin-top:3px}
+.item .tot{font-size:20px;font-weight:800}
+.grid36{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tile{background:#fff;border:1.5px solid var(--line);border-radius:10px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.tile .n{font-size:17px;font-weight:800}
+.tile .k{font-size:11px;font-weight:600;margin-top:2px;white-space:nowrap}
+.tile.done{background:var(--soft);border-color:var(--green2)}
+.tile.part{border-color:#d4a017;border-style:dashed}
+.info{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--soft);color:var(--green);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.pill.v{background:#fde2e2;color:var(--red)}
+.score{display:flex;align-items:baseline;justify-content:space-between}
+.score .big{font-size:34px;font-weight:800}
+.score .det{color:var(--mute);font-size:14px;text-align:right}
+.pos{color:var(--green2)}.neg{color:var(--red)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+input[type=text],input[type=date]{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;-webkit-user-select:text;user-select:text;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+th{background:var(--green);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:8px 3px;font-weight:700}
+td{padding:9px 3px;text-align:center;border-bottom:1px solid #eee;white-space:nowrap}
+tr:nth-child(even) td{background:#faf9f5}
+td.cmp{font-weight:800;color:var(--green);background:#eef6f0 !important;min-width:44px}
+td.cmp.neg{color:var(--red)}td.cmp.pos{color:var(--green2)}
+td.cmp.e{color:#aaa;font-weight:400}
+tr.cur td{background:#fff4c2 !important}
+tfoot td{font-weight:800;font-size:15px;background:#f0ede4 !important;border:0;padding:12px 4px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.12);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px);max-width:640px;margin:0 auto}
+.sheet h3{margin:0 0 4px;font-size:17px}
+.val{font-size:38px;font-weight:800;text-align:center;margin:6px 0 10px}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:10px 0 0}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:30}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const SUITS={C:{s:'♣\uFE0E',n:'Trèfle',red:0},D:{s:'♦\uFE0E',n:'Carreau',red:1},H:{s:'♥\uFE0E',n:'Cœur',red:1},S:{s:'♠\uFE0E',n:'Pique',red:0},N:{s:'SA',n:'Sans atout',red:0}};
+const LEAD_SUITS=['S','H','D','C'];
+const RANKS=['A','R','D','V','10','9','8','7','6','5','4','3','2'];
+const DIRS=['N','E','S','O'];
+const VUL=['Personne','NS','EO','Tous','NS','EO','Tous','Personne','EO','Tous','Personne','NS','Tous','Personne','NS','EO'];
+const KEY='bridge-marque-v1';
+const NB=36;
+
+let db=load();
+let view={name:'home'};
+let picker=null;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{sessions:[]}}catch(e){return {sessions:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sess=()=>db.sessions.find(s=>s.id===view.sid);
+const dealer=n=>DIRS[(n-1)%4];
+const vulOf=n=>VUL[(n-1)%16];
+const side=d=>(d==='N'||d==='S')?'NS':'EO';
+function isVul(n,line){const v=vulOf(n);return v==='Tous'||v===line}
+
+/* ---------- Calcul du score (marque duplicate) ---------- */
+function rawScore(level,strain,dbl,vul,rel){
+  const minor=(strain==='C'||strain==='D');
+  if(rel>=0){
+    let base=(strain==='N'?40+30*(level-1):(minor?20:30)*level)*dbl;
+    let s=base+(base>=100?(vul?500:300):50);
+    if(level===6)s+=vul?750:500;
+    if(level===7)s+=vul?1500:1000;
+    if(dbl===2)s+=50; if(dbl===4)s+=100;
+    s+= dbl===1 ? (minor?20:30)*rel : rel*(vul?200:100)*(dbl/2);
+    return s;
+  }
+  const d=-rel;
+  if(dbl===1)return -d*(vul?100:50);
+  const x=vul?200+300*(d-1):100+200*Math.min(d-1,2)+300*Math.max(d-3,0);
+  return -x*(dbl/2);
+}
+function complete(b){return !!b&&(b.pass||(b.level&&b.strain&&b.decl&&b.result!=null))}
+function declScore(b,n){ // score du point de vue du camp déclarant
+  if(!complete(b)||b.pass)return 0;
+  return rawScore(b.level,b.strain,b.dbl||1,isVul(n,side(b.decl)),b.result);
+}
+function ourScore(b,n){
+  if(!complete(b))return null;
+  if(b.pass)return 0;
+  const s=declScore(b,n);
+  return side(b.decl)===(b.line||'NS')?s:-s;
+}
+
+/* ---------- Formats ---------- */
+const suitHTML=k=>SUITS[k].red?`<span class="r">${SUITS[k].s}</span>`:SUITS[k].s;
+function contractHTML(b){
+  if(!b)return '';
+  if(b.pass)return 'Passe';
+  if(!b.level||!b.strain)return '';
+  return b.level+suitHTML(b.strain)+(b.dbl===2?'X':b.dbl===4?'XX':'');
+}
+function contractTxt(b){
+  if(!b)return '';
+  if(b.pass)return 'Passe';
+  if(!b.level||!b.strain)return '';
+  return b.level+SUITS[b.strain].s+(b.dbl===2?'X':b.dbl===4?'XX':'');
+}
+const leadHTML=b=>(b&&b.leadRank&&b.leadSuit)?b.leadRank+suitHTML(b.leadSuit):(b&&b.leadSuit?suitHTML(b.leadSuit):'');
+const leadTxt=b=>(b&&b.leadSuit)?(b.leadRank||'')+SUITS[b.leadSuit].s:'';
+const relTxt=r=>r==null?'':r===0?'=':r>0?'+'+r:'−'+(-r);
+const signed=v=>v==null?'':v>0?'+'+v:v<0?'−'+(-v):'0';
+const fmtNum=v=>{if(v==null)return '';const a=Math.abs(v);const t=Number.isInteger(a)?String(a):String(a).replace('.',',');return (v<0?'−':v>0?'+':'')+t};
+const cls=v=>v>0?'pos':v<0?'neg':'';
+function compTotal(s){let t=0;for(const k in s.boards){const c=s.boards[k].comp;if(typeof c==='number')t+=c}return Math.round(t*100)/100}
+function getB(s,n,create){if(!s.boards[n]&&create)s.boards[n]={line:s.line||'NS',dbl:1};return s.boards[n]}
+
+/* ---------- Rendu ---------- */
+const app=document.getElementById('app');
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(keep){
+  const y=window.scrollY;
+  const f={home:vHome,new:vNew,session:vSession,board:vBoard,summary:vSummary}[view.name];
+  app.innerHTML=f()+(picker?vPicker():'');
+  if(keep)window.scrollTo(0,y);
+}
+
+function vHome(){
+  const list=db.sessions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created);
+  return `<header><h1>Feuille de marque<span class="sub">Bridge · hors ligne</span></h1></header>
+  <main>
+    <button class="primary" data-a="new">+ Nouvelle compétition</button>
+    <div class="list">${list.length?list.map(s=>{
+      const n=Object.keys(s.boards).filter(k=>complete(s.boards[k])).length;
+      const t=compTotal(s);
+      return `<div class="item" data-a="open" data-id="${s.id}"><div><div class="t">${esc(s.name)}</div>
+      <div class="s">${fmtDate(s.date)} · ${n} donne${n>1?'s':''} · ligne ${s.line}</div></div>
+      <div class="tot ${cls(t)}">${fmtNum(t)}</div></div>`}).join(''):'<div class="empty">Aucune compétition pour l\'instant.</div>'}
+    </div>
+  </main>`;
+}
+function vNew(){
+  const d=new Date();const iso=d.toISOString().slice(0,10);
+  return `<header><button data-a="home">‹</button><h1>Nouvelle compétition</h1></header>
+  <main>
+    <div class="card"><div class="lab">Nom</div><input type="text" id="nm" value="Compétition du ${d.toLocaleDateString('fr-FR')}"></div>
+    <div class="card"><div class="lab">Date</div><input type="date" id="dt" value="${iso}"></div>
+    <div class="card"><div class="lab">Notre ligne</div>
+      <div class="row c2"><button class="b ${view.line!=='EO'?'on':''}" data-a="nline" data-v="NS">Nord-Sud</button>
+      <button class="b ${view.line==='EO'?'on':''}" data-a="nline" data-v="EO">Est-Ouest</button></div></div>
+    <button class="primary" data-a="create">Créer</button>
+  </main>`;
+}
+function vSession(){
+  const s=sess();
+  let tiles='';
+  for(let n=1;n<=NB;n++){
+    const b=s.boards[n];const c=complete(b);const p=b&&!c&&(b.level||b.pass||b.decl||b.leadSuit);
+    let k='';
+    if(c){const sc=ourScore(b,n);k=`${contractHTML(b)}`+(b.pass?'':`<span class="${cls(sc)}">&nbsp;${relTxt(b.result)}</span>`)}
+    else if(p)k=contractHTML(b)||'…';
+    tiles+=`<div class="tile ${c?'done':p?'part':''}" data-a="board" data-n="${n}"><div class="n">${n}</div><div class="k">${k}</div></div>`;
+  }
+  return `<header><button data-a="home">‹</button><h1>${esc(s.name)}<span class="sub">${fmtDate(s.date)}</span></h1></header>
+  <main>
+    <div class="card"><div class="lab">Notre ligne (par défaut)</div>
+      <div class="row c2"><button class="b sm ${s.line==='NS'?'on':''}" data-a="sline" data-v="NS">Nord-Sud</button>
+      <button class="b sm ${s.line==='EO'?'on':''}" data-a="sline" data-v="EO">Est-Ouest</button></div></div>
+    <div class="card"><div class="lab">Donnes</div><div class="grid36">${tiles}</div></div>
+    <button class="primary" data-a="summary">Synthèse</button>
+    <button class="ghost" data-a="delsess">Supprimer la compétition</button>
+  </main>`;
+}
+function vBoard(){
+  const s=sess();const n=view.n;const b=getB(s,n)||{line:s.line,dbl:1};
+  const line=b.line||s.line;
+  const vul=vulOf(n);
+  const usVul=isVul(n,line), themVul=isVul(n,line==='NS'?'EO':'NS');
+  const btn=(on,a,v,label,extra='')=>`<button class="b ${on?'on':''} ${extra}" data-a="${a}" data-v="${v}">${label}</button>`;
+  let h=`<header><button data-a="session">‹</button><h1>Donne ${n}<span class="sub">Donneur ${dealer(n)} · Vulnérable : ${vul}</span></h1><button data-a="summary">Synthèse</button></header><main>`;
+  h+=`<div class="card"><div class="lab"><span>Notre ligne</span><span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span></div>
+   <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div></div>`;
+  h+=`<div class="card"><div class="lab">Contrat</div>
+    <div class="row c1" style="margin-bottom:8px">${btn(b.pass,'pass',1,'Passe (personne n\'a enchéri)','sm')}</div>`;
+  if(!b.pass){
+    h+=`<div class="row c7" style="margin-bottom:8px">${[1,2,3,4,5,6,7].map(l=>btn(b.level===l,'level',l,l)).join('')}</div>
+    <div class="row c5" style="margin-bottom:8px">${['C','D','H','S','N'].map(k=>btn(b.strain===k,'strain',k,suitHTML(k))).join('')}</div>
+    <div class="row c3">${btn((b.dbl||1)===1,'dbl',1,'—','sm')}${btn(b.dbl===2,'dbl',2,'Contré X','sm')}${btn(b.dbl===4,'dbl',4,'Surcontré XX','sm')}</div>`;
+  }
+  h+=`</div>`;
+  if(!b.pass){
+    h+=`<div class="card"><div class="lab">Déclarant</div><div class="row c4">${DIRS.map(d=>btn(b.decl===d,'decl',d,d)).join('')}</div></div>`;
+    h+=`<div class="card"><div class="lab">Entame</div>
+      <div class="row c4" style="margin-bottom:8px">${LEAD_SUITS.map(k=>btn(b.leadSuit===k,'lsuit',k,suitHTML(k))).join('')}</div>
+      <div class="row c7">${RANKS.map(r=>btn(b.leadRank===r,'lrank',r,r,'sm')).join('')}</div></div>`;
+    h+=`<div class="card"><div class="lab">Résultat</div>`;
+    if(b.level){
+      const min=-(b.level+6),max=7-b.level;const items=[];
+      for(let r=min;r<=max;r++)items.push(btn(b.result===r,'res',r,relTxt(r),'sm'));
+      h+=`<div class="row c7">${items.join('')}</div><p class="hint">Levées réalisées : ${b.result!=null?b.level+6+b.result:'—'}</p>`;
+    } else h+=`<p class="hint">Choisissez d'abord le niveau du contrat.</p>`;
+    h+=`</div>`;
+  }
+  const sc=ourScore(b,n);
+  if(sc!=null){
+    const ds=declScore(b,n);
+    const det=b.pass?'Donne passée':`${contractTxt(b)} ${b.decl} ${relTxt(b.result)} · ${side(b.decl)} ${signed(ds)}`;
+    h+=`<div class="card"><div class="lab">Score (pour nous)</div><div class="score"><div class="big ${cls(sc)}">${signed(sc)}</div><div class="det">${det}</div></div></div>`;
+  }
+  h+=`<div class="nav"><button class="sec" data-a="prev" ${n<=1?'disabled':''}>‹ Donne ${n-1||''}</button><button class="sec" data-a="next" ${n>=NB?'disabled':''}>Donne ${n<NB?n+1:''} ›</button></div>`;
+  if(s.boards[n])h+=`<button class="ghost" data-a="clear">Effacer cette donne</button>`;
+  return h+`</main>`;
+}
+function vSummary(){
+  const s=sess();
+  const nums=sumList(s);
+  let rows=nums.map(n=>{
+    const b=s.boards[n];const sc=ourScore(b,n);const c=b.comp;
+    return `<tr class="${picker&&picker.n===n?'cur':''}"><td data-a="board" data-n="${n}"><b>${n}</b></td><td data-a="board" data-n="${n}">${contractHTML(b)}</td><td>${b.pass?'':b.decl||''}</td><td>${b.pass?'':leadHTML(b)}</td><td>${b.pass?'':relTxt(b.result)}</td>
+    <td class="${cls(sc)}">${sc==null?'':signed(sc)}</td><td class="cmp ${typeof c==='number'?cls(c):'e'}" data-a="comp" data-v="${n}">${typeof c==='number'?fmtNum(c):'+'}</td></tr>`}).join('');
+  const t=compTotal(s);
+  return `<header><button data-a="session">‹</button><h1>Synthèse<span class="sub">${esc(s.name)} · ligne ${s.line}</span></h1><button data-a="share">Partager</button></header>
+  <main>${nums.length?`<table><thead><tr><th>Don.</th><th>Contrat</th><th>Décl</th><th>Ent.</th><th>Rés</th><th>Score</th><th>Comp.</th></tr></thead>
+  <tbody>${rows}</tbody><tfoot><tr><td colspan="6" style="text-align:right">Total comparaison</td><td class="${cls(t)}">${fmtNum(t)}</td></tr></tfoot></table>
+  <div style="height:12px"></div><button class="primary" data-a="compstart">Saisir les comparaisons</button><p class="hint">Ou touchez directement une case « Comp. ». Après chaque valeur, on passe à la donne suivante.</p><div style="height:${picker?'330px':'0'}"></div>`
+  :'<div class="empty">Aucune donne saisie.</div>'}</main>`;
+}
+function vPicker(){
+  const p=picker;
+  let g='';for(let i=0;i<=20;i++)g+=`<button class="b sm" data-a="pk" data-v="${i}">${i}</button>`;
+  const cur=p.neg?'−':'+';
+  return `<div class="overlay" data-a="pkclose"><div class="sheet" data-a="noop">
+    <div class="row" style="grid-template-columns:52px 1fr 52px;align-items:center">
+      <button class="b sm" data-a="pkprev" ${idx(p)<=0?'disabled':''}>‹</button>
+      <h3 style="text-align:center;margin:0">Donne ${p.n} · ${contractHTML(sess().boards[p.n])}</h3>
+      <button class="b sm" data-a="pknext" ${idx(p)>=p.list.length-1?'disabled':''}>›</button></div>
+    <div class="val">${p.frac||p.base!=null?cur+(p.base!=null?p.base:0)+(p.frac?',5':''):cur}</div>
+    <div class="row c3" style="margin-bottom:10px">
+      <button class="b sm ${!p.neg?'on':''}" data-a="pksign" data-v="0">+ positif</button>
+      <button class="b sm ${p.neg?'on':''}" data-a="pksign" data-v="1">− négatif</button>
+      <button class="b sm ${p.frac?'on':''}" data-a="pkfrac">,5</button>
+    </div>
+    <div class="row c7">${g}</div>
+    <div class="row c2" style="margin-top:10px"><button class="b sm" data-a="pkdel">Effacer</button><button class="b sm on" data-a="pkclose2">Terminer</button></div>
+    <p class="hint">Signe, puis valeur : on passe ensuite à la donne suivante.</p>
+  </div></div>`;
+}
+
+/* ---------- Actions ---------- */
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmtDate(d){if(!d)return '';const [y,m,j]=d.split('-');return `${j}/${m}/${y}`}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+
+function shareText(s){
+  const lines=[`${s.name} — ${fmtDate(s.date)} (ligne ${s.line})`,'Donne | Contrat | Décl | Entame | Rés | Score | Comp.'];
+  Object.keys(s.boards).map(Number).sort((a,b)=>a-b).forEach(n=>{
+    const b=s.boards[n];if(!(complete(b)||b.level||typeof b.comp==='number'))return;
+    const sc=ourScore(b,n);
+    lines.push([n,contractTxt(b),b.pass?'':(b.decl||''),b.pass?'':leadTxt(b),b.pass?'':relTxt(b.result),sc==null?'':signed(sc),typeof b.comp==='number'?fmtNum(b.comp):''].join(' | '));
+  });
+  lines.push(`Total comparaison : ${fmtNum(compTotal(s))}`);
+  return lines.join('\n');
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,v=el.dataset.v;
+  if(a==='noop')return;
+  const s=view.sid?sess():null;
+  const n=view.n;
+  const B=()=>getB(s,n,true);
+  switch(a){
+    case 'home':go({name:'home'});break;
+    case 'new':go({name:'new',line:'NS'});break;
+    case 'nline':view.line=v;{const nm=document.getElementById('nm').value,dt=document.getElementById('dt').value;render();document.getElementById('nm').value=nm;document.getElementById('dt').value=dt}break;
+    case 'create':{const ns={id:uid(),created:Date.now(),name:document.getElementById('nm').value.trim()||'Compétition',date:document.getElementById('dt').value,line:view.line||'NS',boards:{}};
+      db.sessions.push(ns);save();go({name:'session',sid:ns.id});}break;
+    case 'open':go({name:'session',sid:el.dataset.id});break;
+    case 'session':go({name:'session',sid:view.sid});break;
+    case 'sline':s.line=v;save();render(true);break;
+    case 'delsess':if(armed(el,'Toucher encore pour supprimer')){db.sessions=db.sessions.filter(x=>x.id!==s.id);save();go({name:'home'})}break;
+    case 'board':go({name:'board',sid:view.sid,n:+el.dataset.n});break;
+    case 'summary':go({name:'summary',sid:view.sid});break;
+    case 'prev':if(n>1)go({name:'board',sid:view.sid,n:n-1});break;
+    case 'next':if(n<NB)go({name:'board',sid:view.sid,n:n+1});break;
+    case 'line':B().line=v;s.line=v;save();render(true);break;
+    case 'pass':{const b=B();b.pass=!b.pass;save();render(true)}break;
+    case 'level':{const b=B();b.level=+v;b.pass=false;if(b.result!=null&&(b.result>7-b.level||b.result<-(b.level+6)))b.result=null;save();render(true)}break;
+    case 'strain':B().strain=v;save();render(true);break;
+    case 'dbl':B().dbl=+v;save();render(true);break;
+    case 'decl':B().decl=v;save();render(true);break;
+    case 'lsuit':B().leadSuit=v;save();render(true);break;
+    case 'lrank':B().leadRank=v;save();render(true);break;
+    case 'res':{const b=B();b.result=(b.result===+v)?null:+v;save();render(true)}break;
+    case 'clear':if(armed(el,'Toucher encore pour effacer')){delete s.boards[n];save();render(true)}break;
+    case 'comp':openPicker(s,+v);break;
+    case 'compstart':{const L=sumList(s);const f=L.find(k=>typeof s.boards[k].comp!=='number');if(L.length)openPicker(s,f!=null?f:L[0])}break;
+    case 'pkprev':openPicker(s,picker.list[idx(picker)-1]);break;
+    case 'pknext':openPicker(s,picker.list[idx(picker)+1]);break;
+    case 'pkclose2':picker=null;render(true);break;
+    case 'pksign':picker.neg=v==='1';render(true);break;
+    case 'pkfrac':picker.frac=!picker.frac;render(true);break;
+    case 'pk':picker.base=+v;commitPicker(s);break;
+    case 'pkdel':{const b=s.boards[picker.n];if(b)delete b.comp;save();picker=null;render(true)}break;
+    case 'pkclose':if(e.target===el){picker=null;render(true)}break;
+    case 'share':{const t=shareText(s);
+      if(navigator.share)navigator.share({title:s.name,text:t}).catch(()=>{});
+      else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copié dans le presse-papiers'),()=>{});
+    }break;
+  }
+});
+function sumList(s){return Object.keys(s.boards).map(Number).filter(n=>{const b=s.boards[n];return complete(b)||b.level||b.pass||typeof b.comp==='number'}).sort((a,b)=>a-b)}
+function idx(p){return p.list.indexOf(p.n)}
+function openPicker(s,n){const c=s.boards[n]&&s.boards[n].comp;const has=typeof c==='number';
+  picker={n,list:sumList(s),neg:has&&c<0,base:has?Math.floor(Math.abs(c)):null,frac:has&&Math.abs(c)%1!==0};render(true);
+  const r=document.querySelector('tr.cur');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})}
+function armed(el,msg){if(el.dataset.armed)return true;el.dataset.armed=1;el.textContent=msg;el.style.background='#fde2e2';setTimeout(()=>{if(el.isConnected)render(true)},3000);return false}
+function commitPicker(s){
+  let val=(picker.base||0)+(picker.frac?0.5:0);
+  if(val>20)val=20;
+  if(picker.neg)val=-val;
+  const b=getB(s,picker.n,true);b.comp=val;save();
+  const nx=picker.list[idx(picker)+1];
+  if(nx!=null)openPicker(s,nx);else{picker=null;render(true);toast('Comparaisons terminées')}
+}
+
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
