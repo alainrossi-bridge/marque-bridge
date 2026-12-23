@@ -7,20 +7,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Marque">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#1448db">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Feuille de marque</title>
 <meta name="claude:search" content="Feuille de marque de bridge en duplicate pour iPhone, utilisable hors ligne. On saisit au doigt le contrat, le déclarant, l'entame et le résultat de chaque donne ; le score est calculé selon la vulnérabilité. Une synthèse récapitule les donnes avec une colonne de comparaison et son total.">
 <style>
 :root{
-  --green:#14532d; --green2:#1f7a45; --bg:#f3f1ea; --card:#fff; --ink:#1c1c1c; --mute:#6b6b6b;
-  --line:#ddd8cc; --red:#c0262d; --sel:#14532d; --selInk:#fff; --soft:#e7f0ea;
+  --green:#1448db; --green2:#0b2d8f; --bg:#f1f4fb; --card:#fff; --ink:#1c1c1c; --mute:#6b6b6b;
+  --line:#d3dbec; --red:#d0202a; --sel:#1448db; --selInk:#fff; --soft:#e3ebfd;
+  --club:#1a8a3a; --diam:#ea7a00; --heart:#d0202a; --spade:#111;
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:16px}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 16px);-webkit-user-select:none;user-select:none}
-header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;display:flex;align-items:center;gap:10px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#1448db,#0b2d8f);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;display:flex;align-items:center;gap:10px}
 header h1{font-size:18px;margin:0;flex:1;line-height:1.2}
 header .sub{font-size:13px;opacity:.85;font-weight:400;display:block;margin-top:2px}
 header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600}
@@ -36,9 +37,11 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .b.sign{font-size:40px;font-weight:800;min-height:60px;line-height:1}
 .b.sm{min-height:40px;font-size:16px}
 .b.on{background:var(--sel);border-color:var(--sel);color:var(--selInk)}
-.b.on .r{color:#ffb4b4}
+
 .b:disabled{opacity:.35}
 .r{color:var(--red)}
+.sC{color:var(--club)}.sD{color:var(--diam)}.sH{color:var(--heart)}.sS{color:var(--spade)}
+.b.suit.on{background:var(--soft);border:3px solid var(--sel);color:var(--ink)}
 .primary{width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;min-height:52px;font-size:17px;font-weight:700}
 .ghost{width:100%;background:transparent;color:var(--red);border:1.5px solid var(--red);border-radius:12px;min-height:46px;font-size:15px;font-weight:600;margin-top:8px}
 .sec{width:100%;background:#fff;color:var(--green);border:1.5px solid var(--green);border-radius:12px;min-height:48px;font-size:16px;font-weight:700}
@@ -57,21 +60,21 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .score{display:flex;align-items:baseline;justify-content:space-between}
 .score .big{font-size:34px;font-weight:800}
 .score .det{color:var(--mute);font-size:14px;text-align:right}
-.pos{color:var(--green2)}.neg{color:var(--red)}
+.pos{color:var(--green)}.neg{color:var(--red)}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:50px;color:var(--ink)}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .card{overflow:hidden}
 input[type=text],input[type=date]{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;-webkit-user-select:text;user-select:text;font-family:inherit}
 table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
-th{background:var(--green);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:8px 3px;font-weight:700}
+th{background:var(--green2);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:8px 3px;font-weight:700}
 td{padding:9px 3px;text-align:center;border-bottom:1px solid #eee;white-space:nowrap}
 tr:nth-child(even) td{background:#faf9f5}
-td.cmp{font-weight:800;color:var(--green);background:#eef6f0 !important;min-width:44px}
-td.cmp.neg{color:var(--red)}td.cmp.pos{color:var(--green2)}
+td.cmp{font-weight:800;color:var(--green2);background:#e9effd !important;min-width:44px}
+td.cmp.neg{color:var(--red)}td.cmp.pos{color:var(--green)}
 td.cmp.e{color:#aaa;font-weight:400}
-tr.cur td{background:#fff4c2 !important}
-tfoot td{font-weight:800;font-size:15px;background:#f0ede4 !important;border:0;padding:12px 4px}
+tr.cur td{background:#fff1c7 !important}
+tfoot td{font-weight:800;font-size:15px;background:#dfe7fb !important;border:0;padding:12px 4px}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.12);z-index:20;display:flex;align-items:flex-end}
 .sheet{background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px);max-width:640px;margin:0 auto}
 .sheet h3{margin:0 0 4px;font-size:17px}
@@ -136,7 +139,7 @@ function ourScore(b,n){
 }
 
 /* ---------- Formats ---------- */
-const suitHTML=k=>SUITS[k].red?`<span class="r">${SUITS[k].s}</span>`:SUITS[k].s;
+const suitHTML=k=>k==='N'?SUITS[k].s:`<span class="s${k}">${SUITS[k].s}</span>`;
 function contractHTML(b){
   if(!b)return '';
   if(b.pass)return 'Passe';
