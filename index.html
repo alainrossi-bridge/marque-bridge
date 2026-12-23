@@ -33,6 +33,7 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .b{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:46px;font-size:18px;font-weight:600;color:var(--ink);padding:4px;display:flex;align-items:center;justify-content:center}
 .b.suit{font-size:30px;min-height:54px;line-height:1}
 .b.big{font-size:24px;font-weight:800}
+.b.sign{font-size:40px;font-weight:800;min-height:60px;line-height:1}
 .b.sm{min-height:40px;font-size:16px}
 .b.on{background:var(--sel);border-color:var(--sel);color:var(--selInk)}
 .b.on .r{color:#ffb4b4}
@@ -277,10 +278,9 @@ function vPicker(){
       <h3 style="text-align:center;margin:0">Donne ${p.n} · ${contractHTML(sess().boards[p.n])}</h3>
       <button class="b sm" data-a="pknext" ${idx(p)>=p.list.length-1?'disabled':''}>›</button></div>
     <div class="val">${p.frac||p.base!=null?cur+(p.base!=null?p.base:0)+(p.frac?',5':''):cur}</div>
-    <div class="row c3" style="margin-bottom:10px">
-      <button class="b sm ${!p.neg?'on':''}" data-a="pksign" data-v="0">+ positif</button>
-      <button class="b sm ${p.neg?'on':''}" data-a="pksign" data-v="1">− négatif</button>
-      <button class="b sm ${p.frac?'on':''}" data-a="pkfrac">,5</button>
+    <div class="row c2" style="margin-bottom:10px">
+      <button class="b sign ${!p.neg?'on':''}" data-a="pksign" data-v="0">+</button>
+      <button class="b sign ${p.neg?'on':''}" data-a="pksign" data-v="1">−</button>
     </div>
     <div class="row c7">${g}</div>
     <div class="row c2" style="margin-top:10px"><button class="b sm" data-a="pkdel">Effacer</button><button class="b sm on" data-a="pkclose2">Terminer</button></div>
@@ -354,7 +354,7 @@ document.addEventListener('click',e=>{
 function sumList(s){return Object.keys(s.boards).map(Number).filter(n=>{const b=s.boards[n];return complete(b)||b.level||b.pass||typeof b.comp==='number'}).sort((a,b)=>a-b)}
 function idx(p){return p.list.indexOf(p.n)}
 function openPicker(s,n){const c=s.boards[n]&&s.boards[n].comp;const has=typeof c==='number';
-  picker={n,list:sumList(s),neg:has&&c<0,base:has?Math.floor(Math.abs(c)):null,frac:has&&Math.abs(c)%1!==0};render(true);
+  picker={n,list:sumList(s),neg:has&&c<0,base:has?Math.round(Math.abs(c)):null,frac:false};render(true);
   const r=document.querySelector('tr.cur');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})}
 function armed(el,msg){if(el.dataset.armed)return true;el.dataset.armed=1;el.textContent=msg;el.style.background='#fde2e2';setTimeout(()=>{if(el.isConnected)render(true)},3000);return false}
 function commitPicker(s){
