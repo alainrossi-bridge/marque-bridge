@@ -189,7 +189,7 @@ function vNew(){
   const d=new Date();const iso=d.toISOString().slice(0,10);
   return `<header><button data-a="home">‹</button><h1>Nouvelle compétition</h1></header>
   <main>
-    <div class="card"><div class="lab">Nom</div><input type="text" id="nm" value="Compétition du ${d.toLocaleDateString('fr-FR')}"></div>
+    <div class="card"><div class="lab">Nom</div><input type="text" id="nm" value="Feuille de marque du ${d.toLocaleDateString('fr-FR')}"></div>
     <div class="card"><div class="lab">Date</div><input type="date" id="dt" value="${iso}"></div>
     <div class="card"><div class="lab">Notre ligne</div>
       <div class="row c2"><button class="b ${view.line!=='EO'?'on':''}" data-a="nline" data-v="NS">Nord-Sud</button>
@@ -214,7 +214,7 @@ function vSession(){
       <button class="b sm ${s.line==='EO'?'on':''}" data-a="sline" data-v="EO">Est-Ouest</button></div></div>
     <div class="card"><div class="lab">Donnes</div><div class="grid36">${tiles}</div></div>
     <button class="primary" data-a="summary">Synthèse</button>
-    <button class="ghost" data-a="delsess">Supprimer la compétition</button>
+    <button class="ghost" data-a="delsess">Supprimer la feuille de marque</button>
   </main>`;
 }
 function vBoard(){
@@ -224,7 +224,7 @@ function vBoard(){
   const usVul=isVul(n,line), themVul=isVul(n,line==='NS'?'EO':'NS');
   const btn=(on,a,v,label,extra='')=>`<button class="b ${on?'on':''} ${extra}" data-a="${a}" data-v="${v}">${label}</button>`;
   let h=`<header><button data-a="session">‹</button><h1>Donne ${n}<span class="sub">Donneur ${dealer(n)} · Vulnérable : ${vul}</span></h1><button data-a="summary">Synthèse</button></header><main>`;
-  h+=`<div class="card"><div class="lab"><span>Notre ligne</span><span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span></div>
+  h+=`<div class="card"><div class="lab"><span>Notre ligne</span><!--<span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span>--> <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div> </div>
    <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div></div>`;
   h+=`<div class="card"><div class="lab">Contrat</div>
     <div class="row c1" style="margin-bottom:8px">${btn(b.pass,'pass',1,'Passe général','sm')}</div>`;
@@ -323,7 +323,7 @@ document.addEventListener('click',e=>{
     case 'open':go({name:'session',sid:el.dataset.id});break;
     case 'session':go({name:'session',sid:view.sid});break;
     case 'sline':s.line=v;save();render(true);break;
-    case 'delsess':if(armed(el,'Toucher encore pour supprimer')){db.sessions=db.sessions.filter(x=>x.id!==s.id);save();go({name:'home'})}break;
+    case 'delsess':if(armed(el,'Confirmer la suppression ?')){db.sessions=db.sessions.filter(x=>x.id!==s.id);save();go({name:'home'})}break;
     case 'board':go({name:'board',sid:view.sid,n:+el.dataset.n});break;
     case 'summary':go({name:'summary',sid:view.sid});break;
     case 'prev':if(n>1)go({name:'board',sid:view.sid,n:n-1});break;
