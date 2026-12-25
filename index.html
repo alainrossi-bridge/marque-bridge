@@ -56,6 +56,7 @@ main{padding:14px;max-width:640px;margin:0 auto}
 .tile.part{border-color:#d4a017;border-style:dashed}
 .info{display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:#dcf2e2;color:#16702f;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.b.vulR{box-shadow:inset 0 -7px 0 var(--red)}.b.vulG{box-shadow:inset 0 -7px 0 #1f9a45}
 .pill.v{background:#fde2e2;color:var(--red)}
 .score{display:flex;align-items:baseline;justify-content:space-between}
 .score .big{font-size:34px;font-weight:800}
@@ -221,12 +222,11 @@ function vBoard(){
   const s=sess();const n=view.n;const b=getB(s,n)||{line:s.line,dbl:1};
   const line=b.line||s.line;
   const vul=vulOf(n);
-  const usVul=isVul(n,line), themVul=isVul(n,line==='NS'?'EO':'NS');
   const btn=(on,a,v,label,extra='')=>`<button class="b ${on?'on':''} ${extra}" data-a="${a}" data-v="${v}">${label}</button>`;
   let h=`<header><button data-a="session">‹</button><h1>Donne ${n}<span class="sub">Donneur ${dealer(n)} · Vulnérable : ${vul}</span></h1><button data-a="summary">Synthèse</button></header><main>`;
-  h+=`<div class="card"><div class="lab"><span>Notre ligne</span><!--   <span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span> </div> -->
-<div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div> </div>
-<!-- <div class="row c2"><span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span></div> -->`;
+  const vc=l=>'sm '+(isVul(n,l)?'vulR':'vulG');
+  h+=`<div class="card"><div class="lab">Notre ligne</div>
+    <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud',vc('NS'))}${btn(line==='EO','line','EO','Est-Ouest',vc('EO'))}</div></div>`;
   h+=`<div class="card"><div class="lab">Contrat</div>
     <div class="row c1" style="margin-bottom:8px">${btn(b.pass,'pass',1,'Passe général','sm')}</div>`;
   if(!b.pass){
@@ -338,7 +338,7 @@ document.addEventListener('click',e=>{
     case 'lsuit':B().leadSuit=v;save();render(true);break;
     case 'lrank':B().leadRank=v;save();render(true);break;
     case 'res':{const b=B();b.result=(b.result===+v)?null:+v;save();render(true)}break;
-    case 'clear':if(armed(el,'Toucher encore pour effacer')){delete s.boards[n];save();render(true)}break;
+    case 'clear':if(armed(el,'Confirmer la suppression ?')){delete s.boards[n];save();render(true)}break;
     case 'comp':openPicker(s,+v);break;
     case 'compstart':{const L=sumList(s);const f=L.find(k=>typeof s.boards[k].comp!=='number');if(L.length)openPicker(s,f!=null?f:L[0])}break;
     case 'pkprev':openPicker(s,picker.list[idx(picker)-1]);break;
