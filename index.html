@@ -225,7 +225,7 @@ function vBoard(){
   const btn=(on,a,v,label,extra='')=>`<button class="b ${on?'on':''} ${extra}" data-a="${a}" data-v="${v}">${label}</button>`;
   let h=`<header><button data-a="session">‹</button><h1>Donne ${n}<span class="sub">Donneur ${dealer(n)} · Vulnérable : ${vul}</span></h1><button data-a="summary">Synthèse</button></header><main>`;
   h+=`<div class="card"><div class="lab"><span>Notre ligne</span><span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span> </div>
-   <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div></div>
+<!--   <div class="row c2">${btn(line==='NS','line','NS','Nord-Sud','sm')}${btn(line==='EO','line','EO','Est-Ouest','sm')}</div> --></div>
 <!-- <div class="row c2"><span class="info"><span class="pill ${usVul?'v':''}">Nous ${usVul?'vuln.':'non vuln.'}</span><span class="pill ${themVul?'v':''}">Eux ${themVul?'vuln.':'non vuln.'}</span></span></div> -->`;
   h+=`<div class="card"><div class="lab">Contrat</div>
     <div class="row c1" style="margin-bottom:8px">${btn(b.pass,'pass',1,'Passe général','sm')}</div>`;
